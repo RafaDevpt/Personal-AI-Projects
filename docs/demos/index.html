@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application demos · Personal AI Projects</title>
+<meta name="description" content="Screens from nine IT tools by Redfox, captured from the real applications running with invented data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Application demos. Same visual system as the site index: soft light background, dark text without pure black, automatic dark mode. Created by Redfox using Claude */
+:root{--bg:#edf1f4;--surface:#f9fafb;--ink:#1c2631;--ink-2:#4b5866;--line:#d3dae2;--accent:#1d5f86;--accent-soft:#dde9f1;--shot-bg:#e3e8ed;
+  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--mono:"Atkinson Hyperlegible Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#161b21;--surface:#1d232b;--ink:#dde4ea;--ink-2:#a3afbb;--line:#323b47;--accent:#7fb4d8;--accent-soft:#22313e;--shot-bg:#12161b;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font)}
+main{max-width:1080px;margin:0 auto;padding:56px 22px 70px}
+a{color:var(--accent)}
+.back{font-size:.92rem;text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;margin:14px 0 0;text-wrap:balance}
+.lead{color:var(--ink-2);max-width:66ch;margin:12px 0 22px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:0 0 26px;font-size:.94rem;color:var(--ink-2);max-width:78ch}
+.note b{color:var(--ink)}
+.note ul{margin:6px 0 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px;padding:0;list-style:none}
+.chips a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem}
+.chips a:hover{border-color:var(--accent)}
+.chips a:focus-visible,.shot:focus-visible,.lb-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;margin:0 0 22px;scroll-margin-top:18px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+h2{font-size:1.35rem;font-weight:800;margin:0;line-height:1.25}
+.tag{font:600 .78rem var(--mono);color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:6px;white-space:nowrap}
+.repo{margin-left:auto;font-size:.9rem;white-space:nowrap}
+.desc{margin:8px 0 6px;max-width:72ch}
+.how{margin:0 0 16px;font-size:.9rem;color:var(--ink-2);max-width:80ch}
+.how b{color:var(--ink);font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.gallery figure:first-child{grid-column:1/-1}
+figure{margin:0;display:flex;flex-direction:column;gap:7px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--shot-bg);cursor:zoom-in;overflow:hidden}
+.shot:hover{border-color:var(--accent)}
+.shot img{display:block;width:100%;height:auto}
+.gallery figure:not(:first-child) .shot{aspect-ratio:16/10}
+.gallery figure:not(:first-child) .shot img{height:100%;object-fit:cover;object-position:top left}
+.gallery figure.tall:not(:first-child) .shot img{object-fit:contain;object-position:top center}
+figcaption{font-size:.86rem;color:var(--ink-2);line-height:1.5}
+footer{margin-top:40px;color:var(--ink-2);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+/* Lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1700px);max-height:94vh;width:100%;color:#e8edf2}
+dialog::backdrop{background:rgba(8,11,15,.95)}
+.lb{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:94vh}
+.lb img{max-width:100%;max-height:calc(94vh - 84px);width:auto;height:auto;border-radius:8px;background:#12161b}
+.lb-bar{display:flex;align-items:center;gap:12px;width:100%;max-width:1100px}
+.lb-cap{flex:1;font-size:.92rem;line-height:1.45;text-align:center}
+.lb-btn{background:#1d232b;color:#e8edf2;border:1px solid #3a4452;border-radius:8px;font:600 .95rem var(--font);padding:7px 13px;cursor:pointer;min-width:44px;min-height:40px}
+.lb-btn:hover{border-color:#7fb4d8}
+@media (max-width:640px){
+  main{padding:34px 16px 56px}
+  section{padding:18px 16px 16px}
+  .repo{margin-left:0}
+  .gallery{grid-template-columns:1fr 1fr;gap:10px}
+  .lb-cap{font-size:.84rem}
+}
+@media (max-width:380px){.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Study guides and web tools</a>
+  <h1>Application demos</h1>
+  <p class="lead">Screens from nine IT tools, each with its own repository. Every image was captured from the real application running on a Linux test machine, so what you see is what the code produces.</p>
+
+  <div class="note">
+    <b>How these were captured.</b> No real company data appears anywhere on this page.
+    <ul>
+      <li>All names, addresses and documents are invented (<code>demo.local</code>, private 10.x ranges, sample files the repositories ship for testing).</li>
+      <li>Where a tool needs hardware or a service the test machine does not have — a vCenter, switches, printers, a speech model — that one input was replaced with invented data, and everything after it ran for real. Each section says exactly what was replaced.</li>
+      <li>The interfaces are in European Portuguese, as they are used day to day. Captions are in English.</li>
+    </ul>
+  </div>
+
+  <ul class="chips" aria-label="Jump to an application">
+    <li><a href="#vmware-fleet-console">VMware Fleet Console</a></li>
+    <li><a href="#virtual-lab-builder">Virtual Lab Builder</a></li>
+    <li><a href="#network-topology-mapper">Network Topology Mapper</a></li>
+    <li><a href="#network-config-builder">Network Config Builder</a></li>
+    <li><a href="#it-toolkit">IT Toolkit</a></li>
+    <li><a href="#pdf-suite">PDF Suite</a></li>
+    <li><a href="#hp-toner-monitor">HP Toner Monitor</a></li>
+    <li><a href="#ai-command-centre">AI Command Centre</a></li>
+    <li><a href="#medical-transcriber-pt">Medical Transcriber PT</a></li>
+  </ul>
+
+  <section id="vmware-fleet-console">
+    <div class="head"><h2>VMware Fleet Console</h2><span class="tag">Python · Textual</span><a class="repo" href="https://github.com/RafaDevpt/vmware-fleet-console">Repository ↗</a></div>
+    <p class="desc">A terminal console for vCenter and ESXi: the whole inventory and its health on one screen, with plain-language findings and guarded actions.</p>
+    <p class="how"><b>Replaced:</b> the vCenter connection. An invented estate — three hosts, ten virtual machines, three datastores — was handed to the real dashboard, which ran its own health checks on it.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/vfc-1-status.webp" width="1600" height="951" alt="Status tab listing critical findings and warnings, each with an explanation" loading="lazy"></button><figcaption>Status: findings ranked by severity, each with the reason and what to do about it.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/vfc-2-hosts.webp" width="1600" height="951" alt="Hosts table with CPU, memory, VM count and uptime" loading="lazy"></button><figcaption>Hosts: load, VM counts and uptime. The host that stopped responding is flagged.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/vfc-3-vms.webp" width="1600" height="951" alt="Virtual machines table with power state, VMware Tools, snapshots and host" loading="lazy"></button><figcaption>Virtual machines with power state, VMware Tools status, snapshots, address and host.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/vfc-4-datastores.webp" width="1600" height="951" alt="Datastores table with capacity and free space" loading="lazy"></button><figcaption>Datastores: the nearly full ISO store is marked for attention.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/vfc-5-snapshots.webp" width="1600" height="951" alt="Snapshots table with age and depth" loading="lazy"></button><figcaption>Snapshots by age. The 47-day one is what the status tab warns about.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/vfc-0-connect.webp" width="1600" height="951" alt="Connection form for a vCenter or ESXi host" loading="lazy"></button><figcaption>Connection screen. Passwords are never stored.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="virtual-lab-builder">
+    <div class="head"><h2>Virtual Lab Builder</h2><span class="tag">Bash</span><a class="repo" href="https://github.com/RafaDevpt/virtual-lab-builder">Repository ↗</a></div>
+    <p class="desc">Builds lab virtual machines from verified official images, sized to what the host can spare, and starts common services in containers.</p>
+    <p class="how"><b>Replaced:</b> nothing. These are real runs of the script. The test machine has no hardware virtualisation, so the script says so and explains where to switch it on.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/vlb-1-menu.webp" width="1562" height="1317" alt="Host check followed by the main menu" loading="lazy"></button><figcaption>Host check and main menu. Missing CPU virtualisation is detected and explained.</figcaption></figure>
+      <figure class="tall"><button class="shot" type="button"><img src="img/vlb-2-catalogue.webp" width="1562" height="1683" alt="Catalogue validation with pinned signing fingerprints" loading="lazy"></button><figcaption>Image catalogue validated, with a pinned signing fingerprint per distribution.</figcaption></figure>
+      <figure class="tall"><button class="shot" type="button"><img src="img/vlb-3-services.webp" width="1562" height="1830" alt="List of container services with fixed image versions" loading="lazy"></button><figcaption>Container services, every image on a fixed version. None uses “latest”.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="network-topology-mapper">
+    <div class="head"><h2>Network Topology Mapper</h2><span class="tag">Python · customtkinter</span><a class="repo" href="https://github.com/RafaDevpt/network-topology-mapper">Repository ↗</a></div>
+    <p class="desc">Walks the network from one core switch or UniFi controller and maps what is plugged into every port. Read-only: nothing is ever written to a device.</p>
+    <p class="how"><b>Replaced:</b> the SSH sessions. The real crawl, correlation and classification were fed with the sample outputs from Cisco, Aruba and Ubiquiti switches that ship with the repository's tests.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/ntm-3-endpoints.webp" width="1200" height="720" alt="Endpoints table with switch port, VLAN, type, MAC, IP and vendor" loading="lazy"></button><figcaption>Every endpoint traced to a switch port, with VLAN, vendor, device type and a confidence level.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/ntm-1-run.webp" width="1200" height="720" alt="Mapping tab with one seed address and the crawl log" loading="lazy"></button><figcaption>One seed address. The other two switches were found over LLDP.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/ntm-2-topology.webp" width="1200" height="720" alt="Topology tab listing switches and the links between them" loading="lazy"></button><figcaption>Switches reached and the links between them, with how each link was found.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/ntm-4-issues.webp" width="1200" height="720" alt="Issues tab" loading="lazy"></button><figcaption>A likely unmanaged switch behind one port, and devices it could not classify.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="network-config-builder">
+    <div class="head"><h2>Network Config Builder</h2><span class="tag">Python · customtkinter</span><a class="repo" href="https://github.com/RafaDevpt/network-config-builder">Repository ↗</a></div>
+    <p class="desc">Describe a switch once and generate its configuration for Aruba AOS-CX, Cisco IOS, Ubiquiti EdgeSwitch or UniFi, validated before anything is written.</p>
+    <p class="how"><b>Replaced:</b> nothing. Generation is fully offline. The built-in templates were used with invented addressing.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/ncb-1-cisco.webp" width="1180" height="720" alt="Builder tab with the generated Cisco IOS configuration" loading="lazy"></button><figcaption>“Offices with voice” template generated for Cisco IOS, with validation alongside.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/ncb-2-ports.webp" width="1180" height="720" alt="Ports tab with access and trunk port ranges" loading="lazy"></button><figcaption>Port ranges: access ports with voice VLAN and PoE, trunk uplinks to the core.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/ncb-3-aruba.webp" width="1180" height="720" alt="Builder tab with the generated Aruba AOS-CX configuration" loading="lazy"></button><figcaption>Same form, access-point template, generated for Aruba AOS-CX.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="it-toolkit">
+    <div class="head"><h2>IT Toolkit</h2><span class="tag">Python · customtkinter</span><a class="repo" href="https://github.com/RafaDevpt/it-toolkit">Repository ↗</a></div>
+    <p class="desc">Reads event logs, flags the entries that signal real problems, explains them and suggests fixes, with a ticket-ready report.</p>
+    <p class="how"><b>Replaced:</b> the system journal. An invented 24-hour journal from a fictional web server went through the real analysis and the real report generator.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/itk-1-journal.webp" width="1080" height="680" alt="Journal analysis with grouped problems, probable cause and checks" loading="lazy"></button><figcaption>Entries grouped and matched to known problems, with probable cause and what to check.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/itk-2-report.webp" width="1000" height="800" alt="HTML report with summary tiles and problem cards" loading="lazy"></button><figcaption>The HTML report, ready to attach to a ticket.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="pdf-suite">
+    <div class="head"><h2>PDF Suite</h2><span class="tag">Python · customtkinter</span><a class="repo" href="https://github.com/RafaDevpt/pdf-suite">Repository ↗</a></div>
+    <p class="desc">Offline document pipeline that replaces legacy Excel/VBA forms with fillable PDFs, compares vendor quotes and summarises documents.</p>
+    <p class="how"><b>Replaced:</b> nothing. Real runs on the paper form and six fictional vendor quotes produced by the repository's own sample generator.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/pdf-2-compare.webp" width="1120" height="720" alt="Quote comparison table with scores and VAT-normalised totals" loading="lazy"></button><figcaption>Six quotes read, VAT normalised and scored on a weighted matrix, with warnings where a document is ambiguous.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/pdf-1-forms.webp" width="1120" height="720" alt="List of form fields detected on a paper form" loading="lazy"></button><figcaption>17 fields detected on a paper form, ready to save as a fillable PDF.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/pdf-3-summary.webp" width="1120" height="720" alt="Extractive summaries of two documents" loading="lazy"></button><figcaption>Extractive summaries: key sentences, amounts, deadlines and frequent terms.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="hp-toner-monitor">
+    <div class="head"><h2>HP Toner Monitor</h2><span class="tag">Python · customtkinter</span><a class="repo" href="https://github.com/RafaDevpt/hp-toner-monitor">Repository ↗</a></div>
+    <p class="desc">Checks toner levels across an HP printer fleet automatically and reports what needs replacing.</p>
+    <p class="how"><b>Replaced:</b> the SNMP and web readings. The interface and inventory spreadsheet are real, with invented printers. The supply levels come from a stand-in reader, as there are no printers on the test network.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/toner-1-levels.webp" width="1060" height="660" alt="Printer list with toner bars, low cartridges highlighted" loading="lazy"></button><figcaption>Six printers: low cartridges highlighted, one printer unreachable, alert summary on the left.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="ai-command-centre">
+    <div class="head"><h2>AI Command Centre</h2><span class="tag">FastAPI · React</span><a class="repo" href="https://github.com/RafaDevpt/ai-command-centre">Repository ↗</a></div>
+    <p class="desc">Self-hosted control room for AI: local models, OpenAI Codex and Claude Code working as a team, in one web app and PWA.</p>
+    <p class="how"><b>Replaced:</b> the back end. The React front end was built from source and answered by a mock API with invented data. The back end needs PostgreSQL and the model providers, so it was not run for these captures.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/aicc-1-dashboard.webp" width="1600" height="950" alt="Dashboard with providers, activity, server resources and recent sessions" loading="lazy"></button><figcaption>Dashboard: providers, activity and server resources at a glance.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/aicc-2-agents.webp" width="1600" height="1125" alt="Agents page with three agent cards and the collaboration panel" loading="lazy"></button><figcaption>Agents, each a provider, model and role, read-only by default, plus A → B review collaborations.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/aicc-3-models.webp" width="1600" height="750" alt="Models page listing installed models" loading="lazy"></button><figcaption>Installed models only. Nothing is downloaded automatically.</figcaption></figure>
+      <figure class="tall"><button class="shot" type="button"><img src="img/aicc-4-mobile.webp" width="585" height="1266" alt="Dashboard on a phone-sized screen" loading="lazy"></button><figcaption>The same dashboard on a phone, installable as a PWA.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="medical-transcriber-pt">
+    <div class="head"><h2>Medical Transcriber PT</h2><span class="tag">Python · customtkinter</span><a class="repo" href="https://github.com/RafaDevpt/medical-transcriber-pt">Repository ↗</a></div>
+    <p class="desc">Offline European Portuguese transcription of medical consultation recordings, with a medical dictionary that corrects the model's output.</p>
+    <p class="how"><b>Replaced:</b> the speech model, which was not run here. The text is an invented dictation typed into the editor as a model would return it. The correction pass that follows is the real one.</p>
+    <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/mtp-2-corrected.webp" width="1160" height="720" alt="Editor with corrected, punctuated clinical text" loading="lazy"></button><figcaption>After the dictionary: punctuation, accents, hyphenation and European Portuguese terms fixed.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/mtp-1-raw.webp" width="1160" height="720" alt="Editor with raw dictation text" loading="lazy"></button><figcaption>Before: spoken punctuation, missing accents and Brazilian terms, as a model returns them.</figcaption></figure>
+    </div>
+  </section>
+
+  <footer><span>Created by Redfox using Claude</span><a href="https://github.com/RafaDevpt/Personal-AI-Projects">Personal AI Projects on GitHub ↗</a></footer>
+</main>
+
+<dialog id="lb" aria-label="Enlarged screenshot">
+  <div class="lb">
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <button class="lb-btn" type="button" id="lb-prev" aria-label="Previous image">←</button>
+      <p class="lb-cap" id="lb-cap"></p>
+      <button class="lb-btn" type="button" id="lb-next" aria-label="Next image">→</button>
+      <button class="lb-btn" type="button" id="lb-close" aria-label="Close">✕</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// Lightbox: each screenshot opens enlarged; arrows move within the same application. Created by Redfox using Claude
+(() => {
+  const dlg = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
+  let group = [], idx = 0, opener = null;
+  const show = (i) => {
+    idx = (i + group.length) % group.length;
+    const fig = group[idx], src = fig.querySelector('img');
+    img.src = src.src; img.alt = src.alt; cap.textContent = fig.querySelector('figcaption').textContent;
+    const multi = group.length > 1;
+    document.getElementById('lb-prev').hidden = !multi; document.getElementById('lb-next').hidden = !multi;
+  };
+  document.querySelectorAll('.shot').forEach((btn) => btn.addEventListener('click', () => {
+    const fig = btn.closest('figure');
+    group = [...fig.parentElement.querySelectorAll('figure')]; opener = btn;
+    show(group.indexOf(fig)); dlg.showModal();
+  }));
+  document.getElementById('lb-prev').onclick = () => show(idx - 1);
+  document.getElementById('lb-next').onclick = () => show(idx + 1);
+  document.getElementById('lb-close').onclick = () => dlg.close();
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  dlg.addEventListener('close', () => { img.removeAttribute('src'); if (opener) opener.focus(); });
+})();
+</script>
+</body>
+</html>

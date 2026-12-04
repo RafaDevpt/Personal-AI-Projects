@@ -21,6 +21,7 @@ The `docs/` folder is the repository's public site, served by **GitHub Pages** a
 | [`index.html`](index.html) | Home page for the guides and tools | EN · PT | Hand-written |
 | [`ab-650/`](ab-650/) | 📘 Interactive guide to the AB-650 certification | EN · PT | Hand-written (a single HTML file) |
 | [`claude/`](claude/) | 🤖 Interactive guide to three Anthropic Academy courses | EN · PT | Hand-written (a single HTML file) |
+| [`demos/`](demos/) | 🖼️ Screens from the dedicated repositories, captured from the real applications with invented data | EN (interfaces in PT) | Hand-written page; images in `demos/img/` |
 | [`contas-certas/`](contas-certas/) | 💶 Contas Certas 2026 application | PT | **Generated** from [`projects/contas-certas`](../projects/contas-certas/) — not to be edited by hand |
 
 ## 📘 How the guides are made

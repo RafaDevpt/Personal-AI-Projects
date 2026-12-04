@@ -54,6 +54,8 @@ flowchart LR
     D --> AB["📘 AB-650 guide"]
     D --> CL["🤖 Claude guide"]
     D --> CW["💶 Contas Certas (site)"]
+    D --> DM["🖼️ Application demos"]
+    R -. "screens" .-> DM
     CC -. "build" .-> CW
     R --> T1["🔧 IT Toolkit"]
     R --> T2["📚 PDF Suite"]
@@ -66,7 +68,7 @@ flowchart LR
     classDef proj fill:#1a1430,stroke:#a78bfa,color:#f1f5f9;
     classDef site fill:#241a0b,stroke:#f59e0b,color:#f1f5f9;
     classDef ext fill:#0b1a24,stroke:#38bdf8,color:#f1f5f9;
-    class hub hubc; class P,D,R zone; class NT,CC proj; class AB,CL,CW site; class T1,T2,T3,T4,T5 ext;
+    class hub hubc; class P,D,R zone; class NT,CC proj; class AB,CL,CW,DM site; class T1,T2,T3,T4,T5 ext;
 ```
 
 <br />
@@ -157,6 +159,8 @@ Interactive guides to certifications and courses, built for study and for quick 
 ## 🗂️ Dedicated repositories
 
 The larger tools have their own repositories, with CI and versioned releases. The desktop tools run on Windows, Linux and macOS; AI Command Centre is a self-hosted server application for Linux with Docker.
+
+Screens from every one of them, captured from the real applications running with invented data, are on the [application demos page](https://rafadevpt.github.io/Personal-AI-Projects/demos/).
 
 <table>
 <tr>
@@ -276,6 +280,7 @@ Personal-AI-Projects/            ← single branch: main
 │   ├── index.html               ← home page for the guides and tools
 │   ├── ab-650/                  ← AB-650 guide
 │   ├── claude/                  ← Claude Code · Enterprise · API guide
+│   ├── demos/                   ← screens from the dedicated repositories
 │   └── contas-certas/           ← published Contas Certas build (generated)
 └── .github/workflows/           ← Network Twin 3D CI and Contas Certas build
 ```
