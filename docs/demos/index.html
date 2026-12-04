@@ -29,7 +29,7 @@ h1{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;margin:14
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px;padding:0;list-style:none}
 .chips a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem}
 .chips a:hover{border-color:var(--accent)}
-.chips a:focus-visible,.shot:focus-visible,.lb-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips a:focus-visible,.shot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;margin:0 0 22px;scroll-margin-top:18px}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
 h2{font-size:1.35rem;font-weight:800;margin:0;line-height:1.25}
@@ -49,23 +49,38 @@ figure{margin:0;display:flex;flex-direction:column;gap:7px}
 .gallery figure.tall:not(:first-child) .shot img{object-fit:contain;object-position:top center}
 figcaption{font-size:.86rem;color:var(--ink-2);line-height:1.5}
 footer{margin-top:40px;color:var(--ink-2);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-/* Lightbox */
-dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1700px);max-height:94vh;width:100%;color:#e8edf2}
-dialog::backdrop{background:rgba(8,11,15,.95)}
-.lb{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:94vh}
-.lb img{max-width:100%;max-height:calc(94vh - 84px);width:auto;height:auto;border-radius:8px;background:#12161b}
-.lb-bar{display:flex;align-items:center;gap:12px;width:100%;max-width:1100px}
-.lb-cap{flex:1;font-size:.92rem;line-height:1.45;text-align:center}
-.lb-btn{background:#1d232b;color:#e8edf2;border:1px solid #3a4452;border-radius:8px;font:600 .95rem var(--font);padding:7px 13px;cursor:pointer;min-width:44px;min-height:40px}
-.lb-btn:hover{border-color:#7fb4d8}
 @media (max-width:640px){
   main{padding:34px 16px 56px}
   section{padding:18px 16px 16px}
   .repo{margin-left:0}
   .gallery{grid-template-columns:1fr 1fr;gap:10px}
-  .lb-cap{font-size:.84rem}
 }
 @media (max-width:380px){.gallery{grid-template-columns:1fr}}
+/* Clickable tours */
+.tour{display:flex;flex-direction:column;gap:10px}
+.stage{position:relative;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--shot-bg);margin:0 auto;width:100%}
+.stage img{display:block;width:100%;height:auto}
+.hs{position:absolute;margin:0;padding:0;border:2px dashed rgba(245,158,11,.9);background:rgba(245,158,11,.10);border-radius:6px;cursor:pointer;color:inherit;font:inherit}
+.hs:hover,.hs:focus-visible{background:rgba(245,158,11,.28);border-style:solid;outline:none}
+.hs.cue{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}50%{box-shadow:0 0 0 7px rgba(245,158,11,0)}}
+@media (prefers-reduced-motion:reduce){.hs.cue{animation:none}}
+.hs.info{overflow:visible}
+.hs.info::after{content:"i";position:absolute;top:-11px;right:-11px;width:22px;height:22px;border-radius:50%;background:#f59e0b;color:#1c2631;font:800 13px/22px var(--font);text-align:center}
+.hs.on{background:rgba(245,158,11,.30);border-style:solid}
+.tour-bar{display:flex;align-items:center;gap:10px}
+.tbtn{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:600 .95rem var(--font);min-width:44px;min-height:40px;padding:6px 12px;cursor:pointer}
+.tbtn:hover:not(:disabled){border-color:var(--accent)}
+.tbtn:disabled{opacity:.4;cursor:default}
+.tbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tour-cap{flex:1;margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+.tour-cap .count{font:600 .78rem var(--mono);color:var(--accent);margin-right:8px;white-space:nowrap}
+.tour-note{margin:0;font-size:.9rem;line-height:1.5;background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:9px 13px}
+.tour-note[hidden]{display:none}
+dialog.big{border:0;padding:14px;background:var(--surface);color:var(--ink);border-radius:12px;width:min(97vw,1700px);max-width:none;max-height:96vh;overflow:auto}
+dialog.big::backdrop{background:rgba(8,11,15,.92)}
+dialog.big .tour-bar{flex-wrap:wrap}
+@media (max-width:640px){.tour-bar{flex-wrap:wrap}.tour-cap{flex-basis:100%;order:-1}}
 </style>
 </head>
 <body>
@@ -80,6 +95,7 @@ dialog::backdrop{background:rgba(8,11,15,.95)}
       <li>All names, addresses and documents are invented (<code>demo.local</code>, private 10.x ranges, sample files the repositories ship for testing).</li>
       <li>Where a tool needs hardware or a service the test machine does not have — a vCenter, switches, printers, a speech model — that one input was replaced with invented data, and everything after it ran for real. Each section says exactly what was replaced.</li>
       <li>The interfaces are in European Portuguese, as they are used day to day. Captions are in English.</li>
+      <li>Each application is a clickable tour: click the highlighted tabs and buttons on the screen, as you would in the application, or step through with the arrows. Marks with an “i” explain what you are looking at.</li>
     </ul>
   </div>
 
@@ -100,12 +116,12 @@ dialog::backdrop{background:rgba(8,11,15,.95)}
     <p class="desc">A terminal console for vCenter and ESXi: the whole inventory and its health on one screen, with plain-language findings and guarded actions.</p>
     <p class="how"><b>Replaced:</b> the vCenter connection. An invented estate — three hosts, ten virtual machines, three datastores — was handed to the real dashboard, which ran its own health checks on it.</p>
     <div class="gallery">
+      <figure><button class="shot" type="button"><img src="img/vfc-0-connect.webp" width="1600" height="951" alt="Connection form for a vCenter or ESXi host" loading="lazy"></button><figcaption>Connection screen. Passwords are never stored.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/vfc-1-status.webp" width="1600" height="951" alt="Status tab listing critical findings and warnings, each with an explanation" loading="lazy"></button><figcaption>Status: findings ranked by severity, each with the reason and what to do about it.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/vfc-2-hosts.webp" width="1600" height="951" alt="Hosts table with CPU, memory, VM count and uptime" loading="lazy"></button><figcaption>Hosts: load, VM counts and uptime. The host that stopped responding is flagged.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/vfc-3-vms.webp" width="1600" height="951" alt="Virtual machines table with power state, VMware Tools, snapshots and host" loading="lazy"></button><figcaption>Virtual machines with power state, VMware Tools status, snapshots, address and host.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/vfc-4-datastores.webp" width="1600" height="951" alt="Datastores table with capacity and free space" loading="lazy"></button><figcaption>Datastores: the nearly full ISO store is marked for attention.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/vfc-5-snapshots.webp" width="1600" height="951" alt="Snapshots table with age and depth" loading="lazy"></button><figcaption>Snapshots by age. The 47-day one is what the status tab warns about.</figcaption></figure>
-      <figure><button class="shot" type="button"><img src="img/vfc-0-connect.webp" width="1600" height="951" alt="Connection form for a vCenter or ESXi host" loading="lazy"></button><figcaption>Connection screen. Passwords are never stored.</figcaption></figure>
     </div>
   </section>
 
@@ -125,9 +141,9 @@ dialog::backdrop{background:rgba(8,11,15,.95)}
     <p class="desc">Walks the network from one core switch or UniFi controller and maps what is plugged into every port. Read-only: nothing is ever written to a device.</p>
     <p class="how"><b>Replaced:</b> the SSH sessions. The real crawl, correlation and classification were fed with the sample outputs from Cisco, Aruba and Ubiquiti switches that ship with the repository's tests.</p>
     <div class="gallery">
-      <figure><button class="shot" type="button"><img src="img/ntm-3-endpoints.webp" width="1200" height="720" alt="Endpoints table with switch port, VLAN, type, MAC, IP and vendor" loading="lazy"></button><figcaption>Every endpoint traced to a switch port, with VLAN, vendor, device type and a confidence level.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/ntm-1-run.webp" width="1200" height="720" alt="Mapping tab with one seed address and the crawl log" loading="lazy"></button><figcaption>One seed address. The other two switches were found over LLDP.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/ntm-2-topology.webp" width="1200" height="720" alt="Topology tab listing switches and the links between them" loading="lazy"></button><figcaption>Switches reached and the links between them, with how each link was found.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/ntm-3-endpoints.webp" width="1200" height="720" alt="Endpoints table with switch port, VLAN, type, MAC, IP and vendor" loading="lazy"></button><figcaption>Every endpoint traced to a switch port, with VLAN, vendor, device type and a confidence level.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/ntm-4-issues.webp" width="1200" height="720" alt="Issues tab" loading="lazy"></button><figcaption>A likely unmanaged switch behind one port, and devices it could not classify.</figcaption></figure>
     </div>
   </section>
@@ -158,8 +174,8 @@ dialog::backdrop{background:rgba(8,11,15,.95)}
     <p class="desc">Offline document pipeline that replaces legacy Excel/VBA forms with fillable PDFs, compares vendor quotes and summarises documents.</p>
     <p class="how"><b>Replaced:</b> nothing. Real runs on the paper form and six fictional vendor quotes produced by the repository's own sample generator.</p>
     <div class="gallery">
-      <figure><button class="shot" type="button"><img src="img/pdf-2-compare.webp" width="1120" height="720" alt="Quote comparison table with scores and VAT-normalised totals" loading="lazy"></button><figcaption>Six quotes read, VAT normalised and scored on a weighted matrix, with warnings where a document is ambiguous.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/pdf-1-forms.webp" width="1120" height="720" alt="List of form fields detected on a paper form" loading="lazy"></button><figcaption>17 fields detected on a paper form, ready to save as a fillable PDF.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/pdf-2-compare.webp" width="1120" height="720" alt="Quote comparison table with scores and VAT-normalised totals" loading="lazy"></button><figcaption>Six quotes read, VAT normalised and scored on a weighted matrix, with warnings where a document is ambiguous.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/pdf-3-summary.webp" width="1120" height="720" alt="Extractive summaries of two documents" loading="lazy"></button><figcaption>Extractive summaries: key sentences, amounts, deadlines and frequent terms.</figcaption></figure>
     </div>
   </section>
@@ -190,49 +206,121 @@ dialog::backdrop{background:rgba(8,11,15,.95)}
     <p class="desc">Offline European Portuguese transcription of medical consultation recordings, with a medical dictionary that corrects the model's output.</p>
     <p class="how"><b>Replaced:</b> the speech model, which was not run here. The text is an invented dictation typed into the editor as a model would return it. The correction pass that follows is the real one.</p>
     <div class="gallery">
-      <figure><button class="shot" type="button"><img src="img/mtp-2-corrected.webp" width="1160" height="720" alt="Editor with corrected, punctuated clinical text" loading="lazy"></button><figcaption>After the dictionary: punctuation, accents, hyphenation and European Portuguese terms fixed.</figcaption></figure>
       <figure><button class="shot" type="button"><img src="img/mtp-1-raw.webp" width="1160" height="720" alt="Editor with raw dictation text" loading="lazy"></button><figcaption>Before: spoken punctuation, missing accents and Brazilian terms, as a model returns them.</figcaption></figure>
+      <figure><button class="shot" type="button"><img src="img/mtp-2-corrected.webp" width="1160" height="720" alt="Editor with corrected, punctuated clinical text" loading="lazy"></button><figcaption>After the dictionary: punctuation, accents, hyphenation and European Portuguese terms fixed.</figcaption></figure>
     </div>
   </section>
 
   <footer><span>Created by Redfox using Claude</span><a href="https://github.com/RafaDevpt/Personal-AI-Projects">Personal AI Projects on GitHub ↗</a></footer>
 </main>
 
-<dialog id="lb" aria-label="Enlarged screenshot">
-  <div class="lb">
-    <img id="lb-img" alt="">
-    <div class="lb-bar">
-      <button class="lb-btn" type="button" id="lb-prev" aria-label="Previous image">←</button>
-      <p class="lb-cap" id="lb-cap"></p>
-      <button class="lb-btn" type="button" id="lb-next" aria-label="Next image">→</button>
-      <button class="lb-btn" type="button" id="lb-close" aria-label="Close">✕</button>
-    </div>
-  </div>
-</dialog>
+<dialog class="big" id="big" aria-label="Enlarged tour"></dialog>
 
 <script>
-// Lightbox: each screenshot opens enlarged; arrows move within the same application. Created by Redfox using Claude
+// Clickable tours: each application's screens become one viewer, with hotspots over the
+// application's own tabs and buttons. Boxes are % of the image, measured on the captures.
+// Without JavaScript the figures above stay as a plain gallery. Created by Redfox using Claude
 (() => {
-  const dlg = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
-  let group = [], idx = 0, opener = null;
-  const show = (i) => {
-    idx = (i + group.length) % group.length;
-    const fig = group[idx], src = fig.querySelector('img');
-    img.src = src.src; img.alt = src.alt; cap.textContent = fig.querySelector('figcaption').textContent;
-    const multi = group.length > 1;
-    document.getElementById('lb-prev').hidden = !multi; document.getElementById('lb-next').hidden = !multi;
+  const box = (x, y, w, h) => ({ x, y, w, h });
+  const tabs = (list, steps) => steps.flatMap((s) => list.filter((t) => t.to !== s).map((t) => ({ s, ...t })));
+  const VFC = [ { ...box(0.5, 15.98, 5.62, 2.31), to: 1, label: 'Estado (status) tab' }, { ...box(6.19, 15.98, 8.44, 2.31), to: 2, label: 'Anfitriões (hosts) tab' },
+    { ...box(14.69, 15.98, 7.0, 2.31), to: 3, label: 'Máquinas (VMs) tab' }, { ...box(21.75, 15.98, 8.44, 2.31), to: 4, label: 'Datastores tab' },
+    { ...box(30.19, 15.98, 7.75, 2.31), to: 5, label: 'Snapshots tab' } ];
+  const NTM = [ { ...box(33.58, 10.14, 7.0, 2.78), to: 0, label: 'Mapeamento (mapping) tab' }, { ...box(41.17, 10.14, 5.33, 2.78), to: 1, label: 'Topologia (topology) tab' },
+    { ...box(47.08, 10.14, 6.83, 2.78), to: 2, label: 'Pontos finais (endpoints) tab' }, { ...box(54.42, 10.14, 5.75, 2.78), to: 3, label: 'Problemas (issues) tab' } ];
+  const PDF = [ { ...box(0.71, 12.36, 12.95, 5.0), to: 0, label: 'Formulários (forms)' }, { ...box(0.71, 18.06, 12.95, 4.86), to: 1, label: 'Comparar propostas (compare quotes)' },
+    { ...box(0.71, 23.61, 12.95, 4.86), to: 2, label: 'Resumir documentos (summarise)' } ];
+  // AI Command Centre sidebar: same pixel positions on every page, different page heights (px at 1920 wide).
+  const side = (s, H) => [[198, 54, 0, 'Painel (dashboard)'], [431, 56, 1, 'Agentes (agents)'], [372, 56, 2, 'Modelos (models)']]
+    .filter(([, , to]) => to !== s).map(([y, h, to, label]) => ({ s, x: 0.94, y: 100 * y / H, w: 16.46, h: 100 * h / H, to, label }));
+  const HOT = {
+    'vmware-fleet-console': [{ s: 0, ...box(38.0, 52.05, 11.25, 6.41), to: 1, label: 'Ligar (connect) button' }, ...tabs(VFC, [1, 2, 3, 4, 5])],
+    'virtual-lab-builder': [{ s: 0, ...box(2.5, 80.1, 82, 2.4), to: 1, label: 'Option 4, catalogue and fingerprints' },
+      { s: 0, ...box(2.5, 85.7, 82, 2.3), to: 2, label: 'Option 6, container services' }],
+    'network-topology-mapper': tabs(NTM, [0, 1, 2, 3]),
+    'network-config-builder': [{ s: 0, ...box(38.98, 10.14, 3.81, 2.78), to: 1, label: 'Portas (ports) tab' },
+      { s: 0, ...box(16.95, 37.9, 12.7, 3.75), to: 2, label: 'Aplicar modelo (apply template), access-point switch on Aruba AOS-CX' },
+      { s: 1, ...box(32.63, 10.14, 5.85, 2.78), to: 0, label: 'Construtor (builder) tab' }, { s: 2, ...box(38.98, 10.14, 3.81, 2.78), to: 1, label: 'Portas (ports) tab' }],
+    'it-toolkit': [{ s: 0, ...box(49.26, 11.32, 13.33, 4.41), to: 1, label: 'Gerar relatório HTML (generate HTML report) button' }],
+    'pdf-suite': tabs(PDF, [0, 1, 2]),
+    'hp-toner-monitor': [
+      { s: 0, ...box(34, 21.4, 61.8, 6.7), label: 'Accounting printer', note: 'Two cartridges below the 15% alert threshold, so the whole row turns red.' },
+      { s: 0, ...box(34, 35.3, 61.8, 6.7), label: 'Warehouse printer', note: 'Black at 4% on a mono printer: this one stops printing first.' },
+      { s: 0, ...box(34, 49.2, 61.8, 6.8), label: 'Unreachable printer', note: 'Neither SNMP nor the printer’s web page answered, so it is listed as unreachable instead of being skipped silently.' },
+      { s: 0, ...box(1.7, 58.8, 27.2, 17.4), label: 'Run summary', note: 'Summary of the last check: printers read, how many are in alert and how many could not be reached.' },
+      { s: 0, ...box(15.7, 79.7, 13.2, 4.7), label: 'Pedido de toners (toner order) button', note: 'Prepares the toner order for the cartridges in alert, ready to send to the supplier.' } ],
+    'ai-command-centre': [...side(0, 1140), ...side(1, 1350), ...side(2, 900)],
+    'medical-transcriber-pt': [{ s: 0, ...box(46.29, 1.67, 10.17, 4.44), to: 1, label: 'Aplicar dicionário (apply dictionary) button' }],
   };
-  document.querySelectorAll('.shot').forEach((btn) => btn.addEventListener('click', () => {
-    const fig = btn.closest('figure');
-    group = [...fig.parentElement.querySelectorAll('figure')]; opener = btn;
-    show(group.indexOf(fig)); dlg.showModal();
-  }));
-  document.getElementById('lb-prev').onclick = () => show(idx - 1);
-  document.getElementById('lb-next').onclick = () => show(idx + 1);
-  document.getElementById('lb-close').onclick = () => dlg.close();
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
-  dlg.addEventListener('close', () => { img.removeAttribute('src'); if (opener) opener.focus(); });
+  const big = document.getElementById('big');
+  let bigHome = null;
+
+  document.querySelectorAll('main section[id]').forEach((sec) => {
+    const gal = sec.querySelector('.gallery'); if (!gal) return;
+    const steps = [...gal.querySelectorAll('figure')].map((f) => {
+      const im = f.querySelector('img');
+      return { src: im.getAttribute('src'), alt: im.alt, w: +im.getAttribute('width'), h: +im.getAttribute('height'), cap: f.querySelector('figcaption').textContent };
+    });
+    const hot = HOT[sec.id] || [];
+    const name = sec.querySelector('h2').textContent;
+    const tour = document.createElement('div'); tour.className = 'tour';
+    tour.innerHTML = `<div class="stage" role="group" aria-label="${name} screen"><img alt=""></div>
+      <p class="tour-note" aria-live="polite" hidden></p>
+      <div class="tour-bar"><button class="tbtn prev" type="button" aria-label="Previous screen">←</button>
+      <p class="tour-cap" aria-live="polite"></p>
+      <button class="tbtn next" type="button" aria-label="Next screen">→</button>
+      <button class="tbtn grow" type="button" aria-label="Enlarge">⤢</button></div>`;
+    const stage = tour.querySelector('.stage'), img = stage.querySelector('img'), cap = tour.querySelector('.tour-cap'), note = tour.querySelector('.tour-note');
+    const prev = tour.querySelector('.prev'), next = tour.querySelector('.next'), grow = tour.querySelector('.grow');
+    let i = 0;
+    const fit = () => {  // inside the enlarged view, keep the whole screen within the window height
+      stage.style.maxWidth = tour.parentElement === big ? `${Math.max(320, (innerHeight * 0.96 - 150) * steps[i].w / steps[i].h)}px` : '';
+    };
+    const show = (n) => {
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      const st = steps[i];
+      img.src = st.src; img.alt = st.alt; img.width = st.w; img.height = st.h;
+      cap.innerHTML = `<span class="count">${i + 1} / ${steps.length}</span>`; cap.append(st.cap);
+      prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+      note.hidden = true; note.textContent = '';
+      stage.querySelectorAll('.hs').forEach((b) => b.remove());
+      hot.filter((h) => h.s === i).forEach((h) => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'hs' + (h.note ? ' info' : '') + (h.to === i + 1 ? ' cue' : '');
+        Object.assign(b.style, { left: `${h.x - 0.4}%`, top: `${h.y - 0.5}%`, width: `${h.w + 0.8}%`, height: `${h.h + 1}%` });
+        const lbl = h.note ? `About: ${h.label}` : `${h.label}: go to screen ${h.to + 1}`;
+        b.setAttribute('aria-label', lbl); b.title = h.note ? h.label : h.label;
+        b.onclick = () => {
+          if (h.note) { stage.querySelectorAll('.hs.on').forEach((x) => x.classList.remove('on')); b.classList.add('on'); note.textContent = h.note; note.hidden = false; }
+          else show(h.to);
+        };
+        stage.append(b);
+      });
+      if (steps[i + 1]) new Image().src = steps[i + 1].src;  // warm the next screen
+      fit();
+    };
+    prev.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+    tour.addEventListener('keydown', (e) => {
+      if (e.target.closest('.tour') !== tour) return;
+      if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
+    });
+    grow.onclick = () => {
+      if (tour.parentElement === big) { big.close(); return; }
+      bigHome = { tour, anchor: document.createComment('tour') }; tour.replaceWith(bigHome.anchor);
+      big.append(tour); grow.textContent = '✕'; grow.setAttribute('aria-label', 'Close enlarged view');
+      big.showModal(); fit(); grow.focus();
+    };
+    tour.fit = fit; tour.grow = grow;
+    gal.replaceWith(tour); show(0);
+  });
+  big.addEventListener('click', (e) => { if (e.target === big) big.close(); });
+  big.addEventListener('close', () => {
+    if (!bigHome) return;
+    const { tour, anchor } = bigHome; anchor.replaceWith(tour); bigHome = null;
+    tour.grow.textContent = '⤢'; tour.grow.setAttribute('aria-label', 'Enlarge'); tour.fit(); tour.grow.focus();
+  });
+  addEventListener('resize', () => { if (bigHome) bigHome.tour.fit(); });
 })();
 </script>
 </body>
