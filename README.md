@@ -167,6 +167,8 @@ Screens from every one of them, captured from the real applications running with
 <td width="50%" valign="top">
 
 ### 🔧 [IT Toolkit](https://github.com/RafaDevpt/it-toolkit)
+<img src="Assets/3d/it-toolkit.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/it-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/it-toolkit/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/it-toolkit?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/it-toolkit/releases/latest)
 
 Reads the system event logs, flags the entries that point to real problems, explains them and suggests fixes, with a report ready for a ticket.
@@ -177,6 +179,8 @@ Reads the system event logs, flags the entries that point to real problems, expl
 <td width="50%" valign="top">
 
 ### 📚 [PDF Suite](https://github.com/RafaDevpt/pdf-suite)
+<img src="Assets/3d/pdf-suite.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/pdf-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/pdf-suite/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/pdf-suite?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/pdf-suite/releases/latest)
 
 Turns legacy forms into fillable PDFs and compares documents such as supplier proposals, entirely offline.
@@ -189,6 +193,8 @@ Turns legacy forms into fillable PDFs and compares documents such as supplier pr
 <td width="50%" valign="top">
 
 ### 🖨️ [HP Toner Monitor](https://github.com/RafaDevpt/hp-toner-monitor)
+<img src="Assets/3d/hp-toner-monitor.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/hp-toner-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/hp-toner-monitor/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/hp-toner-monitor?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/hp-toner-monitor/releases/latest)
 
 Checks toner levels across a fleet of HP printers over SNMP and reports what needs replacing.
@@ -199,6 +205,8 @@ Checks toner levels across a fleet of HP printers over SNMP and reports what nee
 <td width="50%" valign="top">
 
 ### 🩺 [Medical Transcriber PT](https://github.com/RafaDevpt/medical-transcriber-pt)
+<img src="Assets/3d/medical-transcriber-pt.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/medical-transcriber-pt/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/medical-transcriber-pt/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/medical-transcriber-pt?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/medical-transcriber-pt/releases/latest)
 
 Transcribes recordings of medical consultations in European Portuguese, offline.
@@ -211,6 +219,8 @@ Transcribes recordings of medical consultations in European Portuguese, offline.
 <td width="50%" valign="top">
 
 ### 🌐 [Network Config Builder](https://github.com/RafaDevpt/network-config-builder)
+<img src="Assets/3d/network-config-builder.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/network-config-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/network-config-builder/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/network-config-builder?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/network-config-builder/releases/latest)
 
 The switch is described once, and the configuration is generated for Aruba AOS-CX, Cisco IOS, Ubiquiti EdgeSwitch or UniFi.
@@ -221,6 +231,8 @@ The switch is described once, and the configuration is generated for Aruba AOS-C
 <td width="50%" valign="top">
 
 ### 🗺️ [Network Topology Mapper](https://github.com/RafaDevpt/network-topology-mapper)
+<img src="Assets/3d/network-topology-mapper.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/network-topology-mapper/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/network-topology-mapper/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/network-topology-mapper?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/network-topology-mapper/releases/latest)
 
 Walks the network from a core switch or a UniFi controller and maps what is connected to every port.
@@ -233,6 +245,8 @@ Walks the network from a core switch or a UniFi controller and maps what is conn
 <td width="50%" valign="top">
 
 ### 🧪 [Virtual Lab Builder](https://github.com/RafaDevpt/virtual-lab-builder)
+<img src="Assets/3d/virtual-lab-builder.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/virtual-lab-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/virtual-lab-builder/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/virtual-lab-builder?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/virtual-lab-builder/releases/latest)
 
 Builds lab virtual machines from verified official images, sized to what the host can spare.
@@ -243,6 +257,8 @@ Builds lab virtual machines from verified official images, sized to what the hos
 <td width="50%" valign="top">
 
 ### 🖥️ [VMware Fleet Console](https://github.com/RafaDevpt/vmware-fleet-console)
+<img src="Assets/3d/vmware-fleet-console.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/vmware-fleet-console/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/vmware-fleet-console/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/vmware-fleet-console?style=flat-square&label=&color=2dd4bf)](https://github.com/RafaDevpt/vmware-fleet-console/releases/latest)
 
 A terminal console for vCenter and ESXi: the full inventory and its health on a single screen.
@@ -255,6 +271,8 @@ A terminal console for vCenter and ESXi: the full inventory and its health on a 
 <td colspan="2" valign="top">
 
 ### 🛰️ [AI Command Centre](https://github.com/RafaDevpt/ai-command-centre)
+<img src="Assets/3d/ai-command-centre.svg" width="130" align="right" alt="" />
+
 [![CI](https://github.com/RafaDevpt/ai-command-centre/actions/workflows/ci.yml/badge.svg)](https://github.com/RafaDevpt/ai-command-centre/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/RafaDevpt/ai-command-centre?style=flat-square&label=&color=a78bfa)](https://github.com/RafaDevpt/ai-command-centre/releases/latest)
 
 A self-hosted control room for AI: local models, OpenAI Codex and Claude Code in one web app and PWA, with a team mode where a coordinator splits the work, the agents do it in parallel and every risky action waits for approval.
